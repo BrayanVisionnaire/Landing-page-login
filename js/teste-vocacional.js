@@ -6,7 +6,10 @@
   "use strict";
 
   // Endereço da plataforma Vozes Talent (homologação). Troque aqui quando ela for para produção.
-  var APP_URL = "https://vozestalent.visionnaire.io";
+  // Com a landing aberta na própria máquina (localhost), aponta para a plataforma rodando local.
+  var APP_URL = /^(localhost|127\.0\.0\.1)$/.test(window.location.hostname)
+    ? "http://localhost:3000"
+    : "https://vozestalent.visionnaire.io";
 
   // As chaves são os códigos das áreas na plataforma (tabela "areas"). Mudou aqui, muda lá também.
   var AREAS = {
