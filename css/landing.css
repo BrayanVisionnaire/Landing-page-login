@@ -64,6 +64,8 @@ button { font-family: inherit; }
 }
 .btn svg { width: 20px; height: 20px; }
 .btn-lg { font-size: 18px; padding: 18px 28px; }
+/* No celular os botões grandes ficam mais baixos, para textos longos não virarem três linhas. */
+@media (max-width: 520px) { .btn-lg { font-size: 16px; padding: 14px 22px; gap: 10px; } }
 .btn-primary { background: var(--primary); color: #fff; box-shadow: 0 14px 30px -14px var(--deep); }
 .btn-primary:hover { background: var(--deep); color: #fff; transform: translateY(-2px); }
 .btn-outline { background: transparent; color: var(--ink); border: 2px solid var(--ink); }
@@ -171,7 +173,7 @@ button { font-family: inherit; }
 .progress { height: 8px; border-radius: 99px; background: var(--blue); overflow: hidden; }
 .progress i { display: block; height: 100%; width: 0; border-radius: 99px; background: var(--primary); transition: width .25s ease; }
 .quiz-question { font-size: clamp(22px, 2.6vw, 30px); line-height: 1.2; font-weight: 800; }
-.options { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; }
+.options { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 12px; }
 .option {
   text-align: left; cursor: pointer; display: flex; align-items: center; gap: 14px;
   padding: 16px 18px; min-height: 64px; border-radius: 14px; border: 2px solid var(--line);
